@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lyricimage"
+version = "1.0.0"
+description = "Aplikasi terminal pembuat lyric video motion-collage: audio + lirik + foto -> MP4"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "kliwon131987" }]
+keywords = ["lyric video", "motion graphics", "kinetic typography", "ffmpeg", "playwright", "cli", "windows"]
+classifiers = [
+  "Environment :: Console", "License :: OSI Approved :: MIT License", "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux", "Operating System :: MacOS", "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = ["numpy>=1.23", "pillow>=10.0", "playwright>=1.40", "imageio-ffmpeg>=0.4.9"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pyinstaller>=6"]
+
+[project.scripts]
+lyricimage = "lyricimage.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/kliwon131987/lyric-image-motion"
+Issues = "https://github.com/kliwon131987/lyric-image-motion/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lyricimage = ["web/*", "fonts/*.ttf", "fonts/licenses/*"]

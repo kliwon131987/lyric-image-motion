@@ -1,0 +1,47 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: Install Chromium
+        run: python -m playwright install chromium --with-deps
+        if: runner.os == 'Linux'
+      - name: Install Chromium (Windows)
+        run: python -m playwright install chromium
+        if: runner.os == 'Windows'
+      - name: Doctor
+        run: lyricimage doctor
+        continue-on-error: true
+      - name: Demo render (smoke test)
+        run: lyricimage demo --out demo.mp4 --seconds 6
+      - uses: actions/upload-artifact@v4
+        with: { name: "demo-${{ matrix.os }}-py${{ matrix.python }}", path: demo.mp4 }
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Jalankan windows\install.ps1
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File windows\install.ps1 -FromLocal
+      - name: Verifikasi hasil instalasi
+        shell: powershell
+        run: |
+          & "$env:LOCALAPPDATA\LyricImage\venv\Scripts\lyricimage.exe" doctor
+          & "$env:LOCALAPPDATA\LyricImage\venv\Scripts\lyricimage.exe" demo --out demo.mp4 --seconds 4

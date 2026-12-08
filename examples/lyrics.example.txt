@@ -1,0 +1,20 @@
+# artist: Nama Artis
+# title: Judul Contoh
+# album: Album Uji
+# year: 2026
+# blurb: "Judul Contoh" adalah single contoh untuk mencoba skill lyricimage.
+
+Kita terus berlari sampai *mampus*
+Dalam gelap malam yang panjang
+
+Tanganku gemetar, api di dada
+Semua *TERBAKAR* tanpa suara
+
+Hati yang pulang ke rumah lama
+Mimpi lama masih sama _tulus_
+
+@scene D
+Mulut dibungkam, suara kita
+Tetap menjerit di jalan raya
+
+Terjebak di dalam *melankolia*

@@ -1,0 +1,8 @@
+html,body{margin:0;padding:0;background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:#000;color:#fff;font-family:var(--f-sans)}
+#stage *{box-sizing:border-box}
+.abs{position:absolute;left:0;top:0;width:100%;height:100%}
+.scene{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:opacity,filter}
+.ph{background-size:cover;background-position:center;background-repeat:no-repeat}
+.w{display:inline-block;white-space:pre}
+.emo{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif;line-height:1}

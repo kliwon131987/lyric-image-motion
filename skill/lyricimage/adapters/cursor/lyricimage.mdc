@@ -1,0 +1,10 @@
+---
+description: Membuat lyric video motion-collage dari mp3 + lirik + foto user (render MP4 via Playwright + ffmpeg). Gunakan saat user meminta lyric video, video lirik, atau memberi mp3 + lirik + foto.
+alwaysApply: false
+---
+Cursor memuat skill dari `.cursor/skills/lyricimage/SKILL.md` secara native. File aturan ini hanya cadangan bila skill tidak terdeteksi:
+
+1. Baca `.cursor/skills/lyricimage/SKILL.md` (atau `lyricimage/SKILL.md`) sebelum mulai.
+2. Asset user: audio (mp3), lirik (.txt), foto, referensi gaya (opsional).
+3. Jalankan `lyricimage doctor`, lalu `lyricimage run ...` (lihat SKILL.md §2). Preview dulu (`work/preview.png`), render belakangan.
+4. Bila `render.py` exit code 3: ulangi perintah yang sama sampai exit 0.
